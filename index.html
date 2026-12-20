@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ninh Thi Hoa — B2B Account Management &amp; Customer Success | Dublin</title>
+  <meta name="description" content="Interactive portfolio &amp; CV of Ninh Thi Hoa — Multilingual B2B Account Management &amp; Customer Success Specialist in Dublin, Ireland." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #060913;
+      --bg-elevated: #0d1324;
+      --bg-card: rgba(17, 24, 45, 0.72);
+      --bg-card-hover: rgba(24, 34, 62, 0.88);
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(99, 102, 241, 0.45);
+      --text: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent: #6366f1;
+      --accent-2: #06b6d4;
+      --accent-glow: rgba(99, 102, 241, 0.28);
+      --success: #10b981;
+      --nav-bg: rgba(6, 9, 19, 0.78);
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --bg-elevated: #ffffff;
+      --bg-card: rgba(255, 255, 255, 0.88);
+      --bg-card-hover: #ffffff;
+      --border: rgba(15, 23, 42, 0.1);
+      --border-strong: rgba(79, 70, 229, 0.4);
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent: #4f46e5;
+      --accent-2: #0284c7;
+      --accent-glow: rgba(79, 70, 229, 0.14);
+      --success: #059669;
+      --nav-bg: rgba(248, 250, 252, 0.84);
+      --shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      transition: background 0.35s ease, color 0.35s ease;
+    }
+
+    h1, h2, h3, .brand {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      letter-spacing: -0.025em;
+    }
+
+    /* Background Ambient Mesh */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: 0.28;
+      animation: floatOrb 18s ease-in-out infinite alternate;
+    }
+    [data-theme="light"] .orb { opacity: 0.14; }
+    .orb-1 { width: 520px; height: 520px; background: var(--accent); top: -140px; left: -100px; }
+    .orb-2 { width: 460px; height: 460px; background: var(--accent-2); bottom: 10%; right: -120px; animation-delay: -6s; }
+    .orb-3 { width: 340px; height: 340px; background: #8b5cf6; top: 45%; left: 45%; animation-delay: -11s; }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(45px, 35px) scale(1.12); }
+    }
+
+    /* Scroll Progress Bar */
+    #scroll-progress {
+      position: fixed;
+      top: 0; left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      z-index: 1000;
+      transition: width 0.08s linear;
+    }
+
+    /* Navbar */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: var(--nav-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--text);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 12px var(--accent);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+      position: relative;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); }
+    .nav-links a.active::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0; bottom: -6px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      border-radius: 2px;
+    }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.2s cubic-bezier(.2,.8,.2,1), box-shadow 0.2s, background 0.2s, border-color 0.2s;
+      font-family: inherit;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #ffffff;
+      box-shadow: 0 8px 24px var(--accent-glow);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px var(--accent-glow);
+    }
+    .btn-ghost {
+      background: var(--bg-card);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-ghost:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-card-hover);
+      transform: translateY(-2px);
+    }
+    .icon-btn {
+      width: 38px; height: 38px;
+      padding: 0;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+    .icon-btn:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+
+    /* Container */
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    section {
+      padding: 84px 0;
+      position: relative;
+    }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent-2);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: clamp(1.75rem, 3vw, 2.4rem);
+      font-weight: 800;
+      margin-bottom: 14px;
+      line-height: 1.2;
+    }
+    .section-subtitle {
+      color: var(--text-secondary);
+      max-width: 640px;
+      font-size: 1.02rem;
+      margin-bottom: 40px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 64px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 22px;
+    }
+    .pulse-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65); }
+      70% { box-shadow: 0 0 0 9px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+    .hero h1 {
+      font-size: clamp(2.3rem, 4.6vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 18px;
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #818cf8 0%, #22d3ee 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    [data-theme="light"] .gradient-text {
+      background: linear-gradient(135deg, #4f46e5 0%, #0284c7 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+    .typing-line {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 16px;
+      min-height: 1.6em;
+    }
+    .cursor-blink {
+      display: inline-block;
+      width: 2px;
+      height: 1.1em;
+      background: var(--accent-2);
+      vertical-align: middle;
+      margin-left: 3px;
+      animation: blink 0.9s infinite;
+    }
+    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+
+    .hero-desc {
+      color: var(--text-secondary);
+      font-size: 1.03rem;
+      margin-bottom: 28px;
+      max-width: 560px;
+    }
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .visa-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      padding: 6px 12px;
+      border-radius: 8px;
+    }
+
+    /* Interactive 3D Executive Dashboard Card */
+    .tilt-wrapper { perspective: 1100px; }
+    .dash-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease-out, border-color 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+    .dash-card:hover { border-color: var(--border-strong); }
+    .dash-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .dash-dots { display: flex; gap: 6px; }
+    .dash-dots span { width: 10px; height: 10px; border-radius: 50%; opacity: 0.8; }
+    .dash-dots span:nth-child(1) { background: #ef4444; }
+    .dash-dots span:nth-child(2) { background: #f59e0b; }
+    .dash-dots span:nth-child(3) { background: #10b981; }
+    .dash-badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--success);
+      background: rgba(16, 185, 129, 0.12);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .dash-metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .mini-kpi {
+      background: rgba(148, 163, 184, 0.06);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .mini-kpi:hover { transform: translateY(-3px); border-color: var(--border-strong); }
+    .mini-kpi-val {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.1;
+    }
+    .mini-kpi-lbl {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+    .dash-bar-wrap {
+      background: rgba(148, 163, 184, 0.06);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .dash-bar-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .progress-track {
+      height: 8px;
+      background: rgba(148, 163, 184, 0.16);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 1.4s cubic-bezier(.2,.8,.2,1);
+    }
+
+    /* Spotlight Cards */
+    .spotlight-card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .spotlight-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), var(--accent-glow), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+    .spotlight-card:hover::before { opacity: 1; }
+    .spotlight-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    .kpi-card {
+      padding: 24px 22px;
+    }
+    .kpi-num {
+      font-size: 2.15rem;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 6px;
+      background: linear-gradient(135deg, var(--text), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .kpi-title { font-weight: 700; font-size: 0.92rem; margin-bottom: 4px; }
+    .kpi-desc { font-size: 0.82rem; color: var(--text-secondary); }
+
+    /* Interactive Account Lifecycle Explorer */
+    .pipeline-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .pipe-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 12px;
+      text-align: left;
+      cursor: pointer;
+      color: var(--text-secondary);
+      transition: all 0.25s ease;
+      font-family: inherit;
+    }
+    .pipe-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+      transform: translateY(-2px);
+    }
+    .pipe-btn.active {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(6, 182, 212, 0.14));
+      border-color: var(--accent);
+      color: var(--text);
+      box-shadow: 0 8px 24px var(--accent-glow);
+    }
+    .pipe-step {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--accent-2);
+      margin-bottom: 4px;
+    }
+    .pipe-name { font-size: 0.88rem; font-weight: 700; }
+
+    .pipeline-stage-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 28px;
+      align-items: start;
+      animation: fadeSlide 0.35s ease;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .stage-bullets {
+      list-style: none;
+      margin-top: 14px;
+      display: grid;
+      gap: 10px;
+    }
+    .stage-bullets li {
+      position: relative;
+      padding-left: 22px;
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+    }
+    .stage-bullets li::before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      color: var(--accent-2);
+      font-weight: 700;
+    }
+    .stage-meta-box {
+      background: rgba(148, 163, 184, 0.06);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      display: grid;
+      gap: 14px;
+    }
+    .meta-group-label {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(99, 102, 241, 0.14);
+      color: var(--text);
+      border: 1px solid rgba(99, 102, 241, 0.28);
+    }
+
+    /* Case Studies with Filter */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .filter-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+    .cases-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .case-card {
+      padding: 24px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .case-card.hidden { display: none; }
+    .case-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent-2);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .case-card h3 { font-size: 1.12rem; line-height: 1.3; margin-top: 6px; }
+    .case-card p { font-size: 0.9rem; color: var(--text-secondary); }
+    .case-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--accent-2);
+    }
+
+    /* Global & Languages Grid */
+    .global-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .lang-card, .market-card { padding: 26px; }
+    .lang-list { display: grid; gap: 16px; margin-top: 18px; }
+    .lang-item-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .lang-level { color: var(--accent-2); font-size: 0.82rem; }
+    .market-pills {
+      display: grid;
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .market-item {
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(148, 163, 184, 0.06);
+      border: 1px solid var(--border);
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .market-item:hover { border-color: var(--border-strong); transform: translateX(4px); }
+    .market-item strong { display: block; font-size: 0.94rem; margin-bottom: 3px; }
+    .market-item span { font-size: 0.84rem; color: var(--text-secondary); }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      padding-left: 28px;
+      display: grid;
+      gap: 22px;
+    }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 7px; top: 8px; bottom: 8px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--accent), var(--accent-2), transparent);
+    }
+    .timeline-item {
+      position: relative;
+      padding: 22px 24px;
+    }
+    .timeline-dot {
+      position: absolute;
+      left: -27px; top: 26px;
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 3px solid var(--accent-2);
+      box-shadow: 0 0 12px var(--accent-2);
+    }
+    .tl-top {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .tl-role { font-size: 1.06rem; font-weight: 700; }
+    .tl-date {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent-2);
+      background: rgba(6, 182, 212, 0.12);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .tl-org { font-size: 0.9rem; color: var(--text-secondary); font-weight: 600; margin-bottom: 8px; }
+    .tl-desc { font-size: 0.92rem; color: var(--text-secondary); }
+
+    /* Contact CTA */
+    .contact-box {
+      padding: 44px 36px;
+      text-align: center;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.16), rgba(6, 182, 212, 0.1));
+      border: 1px solid var(--border-strong);
+      border-radius: 24px;
+    }
+    .contact-box h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); margin-bottom: 12px; }
+    .contact-box p { color: var(--text-secondary); max-width: 560px; margin: 0 auto 26px; }
+    .contact-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+
+    footer {
+      text-align: center;
+      padding: 28px 24px 44px;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1200;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      max-width: 620px;
+      width: 100%;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      animation: fadeSlide 0.25s ease;
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .modal-body { display: grid; gap: 12px; font-size: 0.94rem; color: var(--text-secondary); }
+    .modal-body strong { color: var(--text); }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--bg-elevated);
+      color: var(--text);
+      border: 1px solid var(--success);
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(16px);
+      pointer-events: none;
+      transition: all 0.3s ease;
+      z-index: 1300;
+    }
+    #toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.7s cubic-bezier(.2,.8,.2,1), transform 0.7s cubic-bezier(.2,.8,.2,1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero-grid, .pipeline-stage-panel, .global-grid { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .pipeline-tabs { grid-template-columns: repeat(2, 1fr); }
+      .cases-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 540px) {
+      .kpi-grid, .pipeline-tabs { grid-template-columns: 1fr; }
+      section { padding: 60px 0; }
+    }
+  </style>
+</head>
+<body>
+  <div id="scroll-progress"></div>
+  <div class="ambient-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <div class="nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-dot"></span>
+        <span>Ninh Thi Hoa</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#impact">Impact</a></li>
+        <li><a href="#lifecycle">CS Workflow</a></li>
+        <li><a href="#cases">Case Studies</a></li>
+        <li><a href="#global">Global &amp; Languages</a></li>
+        <li><a href="#journey">Experience</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" title="Toggle Dark/Light Theme" aria-label="Toggle theme">☀️</button>
+        <a href="cv.html" target="_blank" class="btn btn-ghost">1-Page CV</a>
+        <a href="#contact" class="btn btn-primary">Let's Talk</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero" id="top">
+    <div class="container hero-grid">
+      <div class="reveal visible">
+        <div class="status-pill">
+          <span class="pulse-dot"></span>
+          <span>Dublin, Ireland • Open to Account Management &amp; CS Roles</span>
+        </div>
+        <h1>
+          Turning Global B2B Accounts into <span class="gradient-text">Long-Term Growth.</span>
+        </h1>
+        <div class="typing-line">
+          <span id="typed-role"></span><span class="cursor-blink"></span>
+        </div>
+        <p class="hero-desc">
+          Multilingual B2B Account Management &amp; Customer Success specialist who managed
+          <strong>55+ international accounts</strong> across the US, Europe, and APAC.
+          I bridge clients with R&amp;D, Finance, and Operations to drive retention, expansion, and healthy cash flow.
+        </p>
+        <div class="hero-ctas">
+          <button class="btn btn-primary" id="copy-email-hero">Copy Email</button>
+          <a href="cv.html" target="_blank" class="btn btn-ghost">View Printable 1-Page CV ↗</a>
+          <a href="https://www.linkedin.com/in/nin-valet" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn</a>
+        </div>
+        <div class="visa-chip">
+          ✓ Work Authorization: Stamp 4 Pending (Spouse of EU Citizen — No Sponsorship Required)
+        </div>
+      </div>
+
+      <!-- 3D Tilt Interactive SaaS Executive Card -->
+      <div class="tilt-wrapper reveal visible">
+        <div class="dash-card" id="tilt-card">
+          <div class="dash-header">
+            <div class="dash-dots"><span></span><span></span><span></span></div>
+            <span class="dash-badge">● Account Health Snapshot</span>
+          </div>
+          <div class="dash-metrics">
+            <div class="mini-kpi">
+              <div class="mini-kpi-val">55+</div>
+              <div class="mini-kpi-lbl">Global B2B Accounts</div>
+            </div>
+            <div class="mini-kpi">
+              <div class="mini-kpi-val">107.5%</div>
+              <div class="mini-kpi-lbl">Q1 Team Target ($1.24M)</div>
+            </div>
+            <div class="mini-kpi">
+              <div class="mini-kpi-val">-82%</div>
+              <div class="mini-kpi-lbl">Overdue AR Reduced</div>
+            </div>
+            <div class="mini-kpi">
+              <div class="mini-kpi-val">4 Langs</div>
+              <div class="mini-kpi-lbl">VN • KR (C1) • EN • FR</div>
+            </div>
+          </div>
+          <div class="dash-bar-wrap">
+            <div class="dash-bar-top">
+              <span>Americas Revenue Share Growth</span>
+              <span style="color: var(--accent-2);">57.2% → 63.2% ($781.7K)</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" data-width="86%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- KPI IMPACT STRIP -->
+  <section id="impact" style="padding-top: 24px;">
+    <div class="container">
+      <div class="kpi-grid">
+        <div class="spotlight-card kpi-card reveal">
+          <div class="kpi-num" data-count="55" data-suffix="+">0</div>
+          <div class="kpi-title">International Accounts</div>
+          <div class="kpi-desc">Managed end-to-end across the US, Europe, and Vietnam.</div>
+        </div>
+        <div class="spotlight-card kpi-card reveal">
+          <div class="kpi-num" data-count="107.5" data-decimals="1" data-suffix="%">0</div>
+          <div class="kpi-title">Q1 2025 Team Target</div>
+          <div class="kpi-desc">$1.24M achieved vs. $1.15M target (112% in Orthopedics).</div>
+        </div>
+        <div class="spotlight-card kpi-card reveal">
+          <div class="kpi-num" data-count="82" data-prefix="-" data-suffix="%">0</div>
+          <div class="kpi-title">Overdue AR Reduction</div>
+          <div class="kpi-desc">Cut overdue receivables from $759.4K to $135.5K in one quarter.</div>
+        </div>
+        <div class="spotlight-card kpi-card reveal">
+          <div class="kpi-num" data-count="45.3" data-decimals="1" data-prefix="-" data-suffix="%">0</div>
+          <div class="kpi-title">Total Outstanding AR</div>
+          <div class="kpi-desc">Improved cash flow stability through proactive terms control.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE B2B ACCOUNT LIFECYCLE -->
+  <section id="lifecycle">
+    <div class="container">
+      <div class="reveal">
+        <div class="section-label">Interactive Playbook</div>
+        <h2 class="section-title">How I Manage the B2B Customer Lifecycle</h2>
+        <p class="section-subtitle">
+          Click any stage below to explore how I orchestrate orders, cross-functional teams, risk control, and account expansion.
+        </p>
+      </div>
+
+      <div class="pipeline-tabs reveal" id="pipeline-tabs">
+        <button class="pipe-btn active" data-stage="0">
+          <span class="pipe-step">STAGE 01</span>
+          <span class="pipe-name">Order &amp; Intake</span>
+        </button>
+        <button class="pipe-btn" data-stage="1">
+          <span class="pipe-step">STAGE 02</span>
+          <span class="pipe-name">Cross-Team Sync</span>
+        </button>
+        <button class="pipe-btn" data-stage="2">
+          <span class="pipe-step">STAGE 03</span>
+          <span class="pipe-name">Fulfillment &amp; Comms</span>
+        </button>
+        <button class="pipe-btn" data-stage="3">
+          <span class="pipe-step">STAGE 04</span>
+          <span class="pipe-name">AR &amp; Risk Control</span>
+        </button>
+        <button class="pipe-btn" data-stage="4">
+          <span class="pipe-step">STAGE 05</span>
+          <span class="pipe-name">Expansion &amp; CS</span>
+        </button>
+      </div>
+
+      <div class="pipeline-stage-panel reveal" id="pipeline-panel"></div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE CASE STUDIES -->
+  <section id="cases">
+    <div class="container">
+      <div class="reveal">
+        <div class="section-label">Proven Results</div>
+        <h2 class="section-title">Selected Impact &amp; Case Studies</h2>
+        <p class="section-subtitle">
+          Filter by competency and click any card to inspect the Situation, Action, and Result.
+        </p>
+      </div>
+
+      <div class="filter-bar reveal">
+        <button class="filter-btn active" data-filter="all">All Impact</button>
+        <button class="filter-btn" data-filter="revenue">Revenue &amp; Growth</button>
+        <button class="filter-btn" data-filter="risk">Risk &amp; AR Control</button>
+        <button class="filter-btn" data-filter="cs">Customer Success</button>
+      </div>
+
+      <div class="cases-grid">
+        <article class="spotlight-card case-card reveal" data-category="risk" data-case="0">
+          <div>
+            <div class="case-tag">Risk &amp; AR Control</div>
+            <h3>Restructuring High-Risk Credit Terms (Safe Medical, France)</h3>
+            <p>Converted a high-risk European distributor from 30-day credit to 100% advance payment while preserving the commercial relationship.</p>
+          </div>
+          <div class="case-footer">
+            <span>-82% Overdue AR</span>
+            <span>Read Case →</span>
+          </div>
+        </article>
+
+        <article class="spotlight-card case-card reveal" data-category="revenue" data-case="1">
+          <div>
+            <div class="case-tag">Revenue &amp; Growth</div>
+            <h3>Americas Market Expansion &amp; Q1 Target Outperformance</h3>
+            <p>Supported expansion of Americas share from 57.2% to 63.2% ($781.7K) as the team delivered 107.5% of Q1 target ($1.24M).</p>
+          </div>
+          <div class="case-footer">
+            <span>107.5% Q1 Target</span>
+            <span>Read Case →</span>
+          </div>
+        </article>
+
+        <article class="spotlight-card case-card reveal" data-category="cs" data-case="2">
+          <div>
+            <div class="case-tag">Customer Success</div>
+            <h3>55+ Account Cross-Functional Hub &amp; Bulk-Order Advisory</h3>
+            <p>Aligned R&amp;D, Production, Warehouse, and Accounting to resolve client issues quickly and grow order sizes via shipping-cost advisory.</p>
+          </div>
+          <div class="case-footer">
+            <span>55+ Global Accounts</span>
+            <span>Read Case →</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- GLOBAL REACH & LANGUAGES -->
+  <section id="global">
+    <div class="container">
+      <div class="reveal">
+        <div class="section-label">International Edge</div>
+        <h2 class="section-title">Built for Dublin's Global Tech Teams</h2>
+        <p class="section-subtitle">
+          Combining working English fluency with native Vietnamese and C1 Korean to support international EMEA, US, and APAC accounts from Dublin.
+        </p>
+      </div>
+
+      <div class="global-grid">
+        <div class="spotlight-card lang-card reveal">
+          <h3>Language Proficiency</h3>
+          <div class="lang-list">
+            <div>
+              <div class="lang-item-top"><span>Vietnamese</span><span class="lang-level">Native</span></div>
+              <div class="progress-track"><div class="progress-fill" data-width="100%"></div></div>
+            </div>
+            <div>
+              <div class="lang-item-top"><span>Korean</span><span class="lang-level">Advanced — TOPIK 5 (C1)</span></div>
+              <div class="progress-track"><div class="progress-fill" data-width="90%"></div></div>
+            </div>
+            <div>
+              <div class="lang-item-top"><span>English</span><span class="lang-level">Upper-Intermediate — B2 (Active Daily Use in Dublin)</span></div>
+              <div class="progress-track"><div class="progress-fill" data-width="78%"></div></div>
+            </div>
+            <div>
+              <div class="lang-item-top"><span>French</span><span class="lang-level">Elementary — A2 (Currently Advancing)</span></div>
+              <div class="progress-track"><div class="progress-fill" data-width="40%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="spotlight-card market-card reveal">
+          <h3>Regional Market Experience &amp; Tech Stack</h3>
+          <div class="market-pills">
+            <div class="market-item">
+              <strong>Americas &amp; Europe (EMEA / US)</strong>
+              <span>Managed B2B distributors, payment terms, shipping timelines, and executive reporting across Western markets.</span>
+            </div>
+            <div class="market-item">
+              <strong>APAC (South Korea &amp; Vietnam)</strong>
+              <span>Lived, studied, and worked in Seoul for 5 years; native bridge for Korean and Vietnamese B2B stakeholders.</span>
+            </div>
+            <div class="market-item">
+              <strong>Core Tech &amp; Sales Stack</strong>
+              <span>Excel (BI &amp; Reporting) • DaouOffice (Sales/ERP) • LinkedIn Prospecting • Zoom &amp; Google Meet • Google Analytics • Generative AI</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAREER & DUBLIN TIMELINE -->
+  <section id="journey">
+    <div class="container">
+      <div class="reveal">
+        <div class="section-label">Career Journey</div>
+        <h2 class="section-title">Experience, Community &amp; Education</h2>
+      </div>
+
+      <div class="timeline">
+        <div class="spotlight-card timeline-item reveal">
+          <span class="timeline-dot"></span>
+          <div class="tl-top">
+            <div class="tl-role">Volunteer — Community &amp; Customer Support</div>
+            <span class="tl-date">2026 – Present (6+ Months)</span>
+          </div>
+          <div class="tl-org">Vision Ireland • Dublin, Ireland</div>
+          <p class="tl-desc">
+            Actively contributing to the Dublin community while awaiting Stamp 4 authorization, strengthening everyday English/French communication and Generative AI workflows for modern tech sales.
+          </p>
+        </div>
+
+        <div class="spotlight-card timeline-item reveal">
+          <span class="timeline-dot"></span>
+          <div class="tl-top">
+            <div class="tl-role">Overseas Account &amp; Sales Specialist</div>
+            <span class="tl-date">Nov 2024 – Jul 2025</span>
+          </div>
+          <div class="tl-org">iMEDICOM Co., Ltd. • South Korea</div>
+          <p class="tl-desc">
+            Managed 55+ international B2B accounts across the US, Europe, and Vietnam. Coordinated invoicing, ERP entry, R&amp;D technical Q&amp;A, production/warehouse schedules, AR risk reduction (-82% overdue AR), and C-suite Excel reporting.
+          </p>
+        </div>
+
+        <div class="spotlight-card timeline-item reveal">
+          <span class="timeline-dot"></span>
+          <div class="tl-top">
+            <div class="tl-role">B2B Sales Representative &amp; Marketing Assistant (Part-Time)</div>
+            <span class="tl-date">2021 – 2024</span>
+          </div>
+          <div class="tl-org">Korea–Vietnam Medical Supplies • Sejong University • Aesthetic Clinics</div>
+          <p class="tl-desc">
+            Sold B2B surgical sutures from Korean suppliers to Vietnamese buyers; supported Sejong University marketing for one semester and ran digital marketing campaigns for aesthetic clinics in Seoul.
+          </p>
+        </div>
+
+        <div class="spotlight-card timeline-item reveal">
+          <span class="timeline-dot"></span>
+          <div class="tl-top">
+            <div class="tl-role">Bachelor of Media Communication</div>
+            <span class="tl-date">Sep 2020 – Aug 2024</span>
+          </div>
+          <div class="tl-org">Sejong University • Seoul, South Korea</div>
+          <p class="tl-desc">
+            Focused on cross-cultural communication, digital marketing campaigns, and collaborative team projects in an international environment.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-box reveal">
+        <div class="section-label" style="justify-content: center;">Available in Dublin</div>
+        <h2>Ready to Help Your Accounts Thrive?</h2>
+        <p>
+          I'm looking for Account Management, Customer Success, or Inside B2B Sales opportunities with international tech teams in Dublin. Let's connect!
+        </p>
+        <div class="contact-actions">
+          <button class="btn btn-primary" id="copy-email-footer">Copy ninvalet01@gmail.com</button>
+          <a href="https://www.linkedin.com/in/nin-valet" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn Profile ↗</a>
+          <a href="tel:+353873383126" class="btn btn-ghost">+353 (87) 338 3126</a>
+          <a href="cv.html" target="_blank" class="btn btn-ghost">Printable 1-Page CV</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      © 2026 Ninh Thi Hoa • Dublin, Ireland • Designed for B2B Tech Account Management &amp; Customer Success
+    </div>
+  </footer>
+
+  <!-- CASE STUDY MODAL -->
+  <div class="modal-backdrop" id="case-modal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <div class="case-tag" id="modal-tag"></div>
+          <h3 id="modal-title" style="margin-top: 4px; font-size: 1.25rem;"></h3>
+        </div>
+        <button class="icon-btn" id="modal-close" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast">✓ Email copied to clipboard!</div>
+
+  <script>
+    // 1. Theme Toggle
+    const themeBtn = document.getElementById('theme-toggle');
+    themeBtn.addEventListener('click', () => {
+      const root = document.documentElement;
+      const isDark = root.getAttribute('data-theme') === 'dark';
+      root.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      themeBtn.textContent = isDark ? '🌙' : '☀️';
+    });
+
+    // 2. Scroll Progress & Active Nav
+    const progressEl = document.getElementById('scroll-progress');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    const sections = document.querySelectorAll('section[id]');
+
+    window.addEventListener('scroll', () => {
+      const scrolled = window.scrollY;
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      progressEl.style.width = (maxScroll > 0 ? (scrolled / maxScroll) * 100 : 0) + '%';
+
+      let current = '';
+      sections.forEach(sec => {
+        if (scrolled >= sec.offsetTop - 160) current = sec.id;
+      });
+      navLinks.forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+      });
+    }, { passive: true });
+
+    // 3. Typing Role Animation
+    const roles = [
+      'Account Management Specialist',
+      'Customer Success Professional',
+      'Multilingual B2B Lifecycle Partner',
+      'Cross-Functional Operations Bridge'
+    ];
+    let rIdx = 0, cIdx = 0, deleting = false;
+    const typedEl = document.getElementById('typed-role');
+    function typeLoop() {
+      const word = roles[rIdx];
+      typedEl.textContent = word.slice(0, cIdx);
+      if (!deleting && cIdx < word.length) {
+        cIdx++; setTimeout(typeLoop, 55);
+      } else if (deleting && cIdx > 0) {
+        cIdx--; setTimeout(typeLoop, 30);
+      } else {
+        deleting = !deleting;
+        if (!deleting) rIdx = (rIdx + 1) % roles.length;
+        setTimeout(typeLoop, deleting ? 1600 : 350);
+      }
+    }
+    typeLoop();
+
+    // 4. 3D Tilt Effect on Hero Dashboard Card
+    const tiltCard = document.getElementById('tilt-card');
+    tiltCard.addEventListener('mousemove', (e) => {
+      const rect = tiltCard.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      tiltCard.style.transform = `rotateY(${x * 12}deg) rotateX(${-y * 12}deg)`;
+    });
+    tiltCard.addEventListener('mouseleave', () => {
+      tiltCard.style.transform = 'rotateY(0deg) rotateX(0deg)';
+    });
+
+    // 5. Spotlight Cursor Glow on Cards
+    document.querySelectorAll('.spotlight-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mouse-x', (e.clientX - rect.left) + 'px');
+        card.style.setProperty('--mouse-y', (e.clientY - rect.top) + 'px');
+      });
+    });
+
+    // 6. Scroll Reveal + Animated KPI Counters + Progress Bars
+    function animateCounter(el) {
+      const target = parseFloat(el.dataset.count);
+      const decimals = parseInt(el.dataset.decimals || '0', 10);
+      const prefix = el.dataset.prefix || '';
+      const suffix = el.dataset.suffix || '';
+      const duration = 1200;
+      const start = performance.now();
+      function frame(now) {
+        const p = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = prefix + (target * eased).toFixed(decimals) + suffix;
+        if (p < 1) requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('visible');
+        entry.target.querySelectorAll('[data-count]').forEach(el => {
+          if (!el.dataset.done) { el.dataset.done = '1'; animateCounter(el); }
+        });
+        entry.target.querySelectorAll('.progress-fill').forEach(bar => {
+          bar.style.width = bar.dataset.width;
+        });
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    // Trigger hero progress bar on load
+    setTimeout(() => {
+      document.querySelectorAll('.hero .progress-fill').forEach(b => b.style.width = b.dataset.width);
+    }, 300);
+
+    // 7. Interactive B2B Account Lifecycle Explorer
+    const stages = [
+      {
+        title: '01. Order Intake & Invoicing',
+        summary: 'Acting as the responsive single point of contact for 55+ international B2B distributors across the US, Europe, and Vietnam.',
+        bullets: [
+          'Received incoming client orders and technical inquiries via email, Zoom, and Google Meet.',
+          'Prepared accurate commercial invoices and logged every order into iMedicom’s DaouOffice sales/ERP system.',
+          'Immediately notified Warehouse operations to initiate order planning and inventory allocation.'
+        ],
+        teams: ['International Clients', 'Warehouse'],
+        tools: ['DaouOffice ERP', 'MS Excel', 'Zoom / Meet'],
+        outcome: 'Zero-gap order intake across 55+ global accounts.'
+      },
+      {
+        title: '02. Cross-Functional Alignment',
+        summary: 'Serving as the internal bridge between global customers and technical/operational teams in Korea.',
+        bullets: [
+          'Consulted directly with R&D engineers to translate complex product specifications into clear client answers.',
+          'Coordinated with Production teams to track real-time manufacturing progress and confirm realistic lead times.',
+          'Maintained proactive transparency so clients always knew exact production completion dates.'
+        ],
+        teams: ['R&D / Engineering', 'Production'],
+        tools: ['DaouOffice', 'Technical Docs', 'Email'],
+        outcome: 'Higher client trust and faster technical resolution.'
+      },
+      {
+        title: '03. Fulfillment & Pre-Dispatch Readiness',
+        summary: 'Ensuring smooth handoffs from factory floor to international shipping without surprises.',
+        bullets: [
+          'Sent proactive completion notices with attached invoices so clients could prepare timely payments.',
+          'Differentiated workflows cleanly between advance-payment clients and approved post-payment contract accounts.',
+          'Resolved post-sale shipping or product issues rapidly in partnership with Customer Service.'
+        ],
+        teams: ['Warehouse', 'Customer Service'],
+        tools: ['Invoicing', 'Logistics Tracking'],
+        outcome: 'Seamless onboarding and repeat order reliability.'
+      },
+      {
+        title: '04. Accounts Receivable & Risk Control',
+        summary: 'Protecting company cash flow while maintaining respectful, professional client relationships.',
+        bullets: [
+          'Partnered daily with Accounting to verify cleared payments prior to dispatch for non-credit accounts.',
+          'Renegotiated payment terms for high-risk accounts (e.g., converting Safe Medical France to 100% advance payment).',
+          'Built weekly, monthly, and quarterly Excel BI reports for Senior Executive Leadership.'
+        ],
+        teams: ['Accounting / Finance', 'C-Suite Leadership'],
+        tools: ['Excel BI', 'AR Dashboards'],
+        outcome: '-82% overdue AR ($759.4K → $135.5K) & -45.3% total AR.'
+      },
+      {
+        title: '05. Account Expansion & Retention',
+        summary: 'Turning routine reorders into consultative growth conversations.',
+        bullets: [
+          'Proactively advised distributors on bulk-ordering strategies to lower per-unit shipping costs.',
+          'Tracked regional demand trends across Orthopedics and Spine product lines.',
+          'Contributed to team reaching 107.5% of Q1 2025 target ($1.24M) and growing Americas share to 63.2%.'
+        ],
+        teams: ['Sales Leadership', 'Key Distributors'],
+        tools: ['LinkedIn', 'Sales Analytics'],
+        outcome: 'Higher average order volume & 112% Orthopedics target.'
+      }
+    ];
+
+    const panel = document.getElementById('pipeline-panel');
+    function renderStage(idx) {
+      const s = stages[idx];
+      panel.style.animation = 'none';
+      void panel.offsetWidth;
+      panel.style.animation = 'fadeSlide 0.35s ease';
+      panel.innerHTML = `
+        <div>
+          <h3 style="font-size: 1.25rem; margin-bottom: 8px;">${s.title}</h3>
+          <p style="color: var(--text-secondary); font-size: 0.95rem;">${s.summary}</p>
+          <ul class="stage-bullets">
+            ${s.bullets.map(b => `<li>${b}</li>`).join('')}
+          </ul>
+        </div>
+        <div class="stage-meta-box">
+          <div>
+            <div class="meta-group-label">Teams Collaborated With</div>
+            <div class="tag-row">${s.teams.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+          </div>
+          <div>
+            <div class="meta-group-label">Tools Used</div>
+            <div class="tag-row">${s.tools.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+          </div>
+          <div>
+            <div class="meta-group-label">Business Outcome</div>
+            <div style="font-size: 0.88rem; font-weight: 700; color: var(--success);">${s.outcome}</div>
+          </div>
+        </div>
+      `;
+    }
+    renderStage(0);
+
+    document.querySelectorAll('.pipe-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.pipe-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderStage(parseInt(btn.dataset.stage, 10));
+      });
+    });
+
+    // 8. Case Study Filters & Modal
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.dataset.filter;
+        document.querySelectorAll('.case-card').forEach(card => {
+          card.classList.toggle('hidden', f !== 'all' && card.dataset.category !== f);
+        });
+      });
+    });
+
+    const caseDetails = [
+      {
+        tag: 'Risk & AR Control',
+        title: 'Restructuring High-Risk Credit Terms (Safe Medical, France)',
+        situation: 'Overdue international accounts receivable reached $759.4K in Q4 2024, creating cash flow exposure across European and global distributor accounts.',
+        action: 'Collaborated closely with Accounting to audit payment histories, enforced pre-dispatch payment checks, and renegotiated terms with high-risk partners—including converting French distributor Safe Medical from 30-day credit to 100% advance payment.',
+        result: 'Reduced overdue AR by 82% ($759.4K to $135.5K in Q1 2025) and lowered total outstanding AR by 45.3%, stabilizing company cash flow without losing key partners.'
+      },
+      {
+        tag: 'Revenue & Growth',
+        title: 'Americas Market Expansion & Q1 Target Outperformance',
+        situation: 'iMedicom aimed to accelerate Q1 2025 international export revenue ($1.15M team target) while deepening penetration in the Americas.',
+        action: 'Managed daily account communication, order processing, production updates, and executive Excel BI reporting across US, European, and Vietnamese accounts, while advising clients on bulk-order shipping optimization.',
+        result: 'Contributed to the team achieving 107.5% of Q1 2025 target ($1.24M vs. $1.15M), 112.0% in Orthopedics, and expanding Americas revenue share from 57.2% to 63.2% ($781.7K).'
+      },
+      {
+        tag: 'Customer Success',
+        title: '55+ Account Cross-Functional Hub & Bulk-Order Advisory',
+        situation: 'International B2B buyers needed rapid technical answers, reliable production timelines, and responsive post-sale support across multiple time zones.',
+        action: 'Acted as the central hub connecting 55+ accounts with R&D (technical explanations), Production (lead times), Warehouse (dispatch), and Accounting (invoicing), while advising clients on consolidated bulk orders to save on freight.',
+        result: 'Delivered seamless end-to-end customer experiences, faster issue resolution, and stronger repeat ordering across three continents.'
+      }
+    ];
+
+    const modal = document.getElementById('case-modal');
+    document.querySelectorAll('.case-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const c = caseDetails[parseInt(card.dataset.case, 10)];
+        document.getElementById('modal-tag').textContent = c.tag;
+        document.getElementById('modal-title').textContent = c.title;
+        document.getElementById('modal-body').innerHTML = `
+          <p><strong>Situation:</strong> ${c.situation}</p>
+          <p><strong>Action:</strong> ${c.action}</p>
+          <p><strong>Result:</strong> <span style="color: var(--success); font-weight: 600;">${c.result}</span></p>
+        `;
+        modal.classList.add('open');
+      });
+    });
+    document.getElementById('modal-close').addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+
+    // 9. Copy Email with Toast
+    const toast = document.getElementById('toast');
+    function copyEmail() {
+      navigator.clipboard.writeText('ninvalet01@gmail.com');
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+    document.getElementById('copy-email-hero').addEventListener('click', copyEmail);
+    document.getElementById('copy-email-footer').addEventListener('click', copyEmail);
+  </script>
+</body>
+</html>

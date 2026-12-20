@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ninh Thi Hoa — Account Management &amp; Customer Success CV</title>
+  <style>
+    :root {
+      --primary: #0f2942;       /* Deep tech-business navy */
+      --accent: #2563eb;        /* Clean modern tech blue */
+      --text-main: #1f2937;     /* Dark slate for body */
+      --text-muted: #4b5563;    /* Muted gray for metadata */
+      --border: #e5e7eb;        /* Subtle divider */
+      --bg-badge: #f1f5f9;      /* Soft pill background */
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--text-main);
+      background-color: #f3f4f6;
+      line-height: 1.45;
+      font-size: 10pt;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 20px auto;
+      background: #ffffff;
+      padding: 15mm 16mm 14mm 16mm;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Header */
+    header {
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    h1 {
+      font-size: 21pt;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    .headline {
+      font-size: 11pt;
+      font-weight: 600;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+
+    .contact-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      margin-top: 6px;
+      font-size: 9pt;
+      color: var(--text-muted);
+    }
+
+    .contact-bar span,
+    .contact-bar a {
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .contact-bar a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .visa-tag {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 8.5pt;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--bg-badge);
+      padding: 2px 8px;
+      border-radius: 4px;
+      border: 1px solid #cbd5e1;
+    }
+
+    /* Sections */
+    section {
+      margin-bottom: 11px;
+    }
+
+    section:last-child {
+      margin-bottom: 0;
+    }
+
+    h2 {
+      font-size: 10.5pt;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 3px;
+      margin-bottom: 7px;
+    }
+
+    /* Summary */
+    .summary {
+      font-size: 9.5pt;
+      color: var(--text-main);
+      text-align: left;
+    }
+
+    /* Experience Items */
+    .job {
+      margin-bottom: 9px;
+    }
+
+    .job:last-child {
+      margin-bottom: 0;
+    }
+
+    .job-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .job-title {
+      font-size: 10pt;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .job-company {
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .job-date {
+      font-size: 9pt;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .job-sub {
+      font-size: 8.8pt;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    ul {
+      padding-left: 16px;
+      margin-top: 3px;
+    }
+
+    li {
+      margin-bottom: 3.5px;
+      font-size: 9.3pt;
+    }
+
+    li:last-child {
+      margin-bottom: 0;
+    }
+
+    .metric {
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .sub-heading {
+      font-size: 9.2pt;
+      font-weight: 700;
+      color: var(--primary);
+      margin-top: 5px;
+      margin-bottom: 2px;
+    }
+
+    /* Skills & Languages Grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 4px;
+      font-size: 9.2pt;
+    }
+
+    .skill-row strong {
+      color: var(--primary);
+    }
+
+    /* Education */
+    .edu-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+    }
+
+    /* Print Styling for Clean 1-Page PDF Export */
+    @media print {
+      @page {
+        size: A4;
+        margin: 0;
+      }
+
+      body {
+        background: #ffffff;
+      }
+
+      .page {
+        margin: 0;
+        box-shadow: none;
+        width: 210mm;
+        min-height: 297mm;
+        padding: 13mm 15mm 12mm 15mm;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- HEADER -->
+    <header>
+      <div class="header-top">
+        <h1>Ninh Thi Hoa</h1>
+      </div>
+      <div class="headline">B2B Account Management &amp; Customer Success Specialist</div>
+      <div class="contact-bar">
+        <span>Dublin, Ireland</span>
+        <span>•</span>
+        <a href="tel:+353873383126">+353 (87) 338 3126</a>
+        <span>•</span>
+        <a href="mailto:ninvalet01@gmail.com">ninvalet01@gmail.com</a>
+        <span>•</span>
+        <a href="https://www.linkedin.com/in/nin-valet" target="_blank" rel="noopener">linkedin.com/in/nin-valet</a>
+      </div>
+      <div class="visa-tag">Work Authorization: Stamp 4 Pending (Spouse of EU Citizen — No Sponsorship Required)</div>
+    </header>
+
+    <!-- PROFILE -->
+    <section>
+      <h2>Professional Summary</h2>
+      <p class="summary">
+        Multilingual B2B Account Management and Customer Success professional with hands-on experience managing a portfolio of
+        <strong>55+ international accounts</strong> across the US, Europe, and APAC. Proven track record in end-to-end client lifecycle management,
+        order expansion, accounts receivable optimization, and cross-functional collaboration with R&amp;D, Finance, and Operations teams.
+        Based in Dublin and fluent in Vietnamese and Korean with strong working English, seeking to drive client retention, satisfaction,
+        and account growth within an international technology company.
+      </p>
+    </section>
+
+    <!-- WORK EXPERIENCE -->
+    <section>
+      <h2>Professional Experience</h2>
+
+      <div class="job">
+        <div class="job-header">
+          <div>
+            <span class="job-title">Overseas Account &amp; Sales Specialist</span>
+            <span class="job-company"> | iMEDICOM Co., Ltd.</span>
+          </div>
+          <span class="job-date">Nov 2024 – Jul 2025</span>
+        </div>
+        <div class="job-sub">South Korea • Global Medical Device Manufacturer (US, Europe &amp; Vietnam Markets)</div>
+        <ul>
+          <li><strong>Portfolio &amp; Lifecycle Management:</strong> Served as the primary point of contact for <span class="metric">55+ international B2B accounts</span> across the US, Europe, and Vietnam, managing end-to-end order processing, invoicing, production scheduling updates, and post-sale support.</li>
+          <li><strong>Account Expansion &amp; Advisory:</strong> Proactively advised international distributors on bulk-ordering strategies to optimize logistics costs, increasing repeat order volumes and strengthening long-term client retention.</li>
+          <li><strong>Cross-Functional Collaboration:</strong> Partnered daily with <strong>R&amp;D</strong> (translating technical product specifications for clients), <strong>Production</strong> (tracking lead times), <strong>Warehouse</strong> (dispatch coordination), and <strong>Accounting</strong> (payment verification) to deliver seamless customer experiences.</li>
+          <li><strong>Credit &amp; Financial Risk Control:</strong> Reduced overdue accounts receivable by <span class="metric">82%</span> (<span class="metric">$759.4K to $135.5K</span>) and total outstanding AR by <span class="metric">45.3%</span>; renegotiated payment terms for high-risk accounts, including converting French distributor Safe Medical from 30-day credit to 100% advance payment.</li>
+          <li><strong>Executive Reporting &amp; Team Revenue Impact:</strong> Built recurring Excel business intelligence reports (weekly/monthly/quarterly) for Senior Leadership; contributed to team achieving <span class="metric">107.5% of Q1 2025 target ($1.24M vs. $1.15M)</span>, <span class="metric">112.0%</span> in Orthopedics, and growing Americas revenue share from <span class="metric">57.2% to 63.2% ($781.7K)</span>.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-header">
+          <div>
+            <span class="job-title">B2B Sales Representative (Part-Time)</span>
+            <span class="job-company"> | Korea–Vietnam Medical Supplies</span>
+          </div>
+          <span class="job-date">During University</span>
+        </div>
+        <div class="job-sub">Seoul, South Korea • Cross-Border B2B Sales</div>
+        <ul>
+          <li>Managed B2B sales of Korean surgical sutures to Vietnamese healthcare buyers, handling product inquiries, cross-border client communication, and order coordination between Korean suppliers and Vietnamese partners.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-header">
+          <div>
+            <span class="job-title">Marketing Assistant (Part-Time &amp; Campus Role)</span>
+            <span class="job-company"> | Sejong University &amp; Aesthetic Clinics</span>
+          </div>
+          <span class="job-date">During University</span>
+        </div>
+        <div class="job-sub">Seoul, South Korea • Digital Marketing &amp; Campaign Coordination</div>
+        <ul>
+          <li>Supported university marketing initiatives for one semester and executed digital marketing campaigns for aesthetic clinics in South Korea, collaborating in cross-cultural teams on content creation and brand positioning.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- VOLUNTEER & DUBLIN ENGAGEMENT -->
+    <section>
+      <h2>Community &amp; Professional Development (Dublin)</h2>
+      <div class="job">
+        <div class="job-header">
+          <div>
+            <span class="job-title">Volunteer</span>
+            <span class="job-company"> | Vision Ireland</span>
+          </div>
+          <span class="job-date">2026 – Present (6+ Months)</span>
+        </div>
+        <div class="job-sub">Dublin, Ireland</div>
+        <ul>
+          <li>Supporting community operations and customer-facing activities in Dublin while actively advancing English/French communication skills and Generative AI productivity workflows during Stamp 4 processing.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SKILLS & LANGUAGES -->
+    <section>
+      <h2>Core Competencies, Tools &amp; Languages</h2>
+      <div class="skills-grid">
+        <div class="skill-row">
+          <strong>Account Management &amp; CS:</strong> B2B Account Management (55+ Accounts), Client Onboarding &amp; Retention, Upselling &amp; Order Expansion, Cross-Functional Coordination, Escalation Handling, Accounts Receivable &amp; Risk Control, Executive Reporting.
+        </div>
+        <div class="skill-row">
+          <strong>Software &amp; Tech Tools:</strong> MS Excel (Sales Analytics &amp; BI Reporting), DaouOffice (Sales/ERP Management), LinkedIn (B2B Prospecting), Zoom, Google Meet, Google Analytics, Generative AI Tools.
+        </div>
+        <div class="skill-row">
+          <strong>Languages:</strong> Vietnamese (Native) • Korean (Advanced – TOPIK 5 / C1) • English (Upper-Intermediate – B2) • French (Elementary – A2).
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section>
+      <h2>Education</h2>
+      <div class="edu-row">
+        <div>
+          <span class="job-title">Bachelor of Media Communication</span> — <span class="job-company">Sejong University</span>, Seoul, South Korea
+        </div>
+        <span class="job-date">Sep 2020 – Aug 2024</span>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
