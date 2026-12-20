@@ -8,6 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
   <style>
     :root {
       --bg: #060913;
@@ -52,7 +54,7 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
-      overflow-x: hidden;
+      overflow-x: clip;
       transition: background 0.35s ease, color 0.35s ease;
     }
 
@@ -792,214 +794,211 @@
       transform: translateY(0);
     }
 
-    /* Scrollytelling Global Journey Map + Timeline */
-    .journey-layout {
+    /* Apple-Style Pinned 3D Globe + Horizontal Scroll Timeline */
+    .journey-runway {
+      position: relative;
+      height: 440vh;
+      padding: 0;
+    }
+    .journey-sticky {
+      position: sticky;
+      top: 64px;
+      height: calc(100vh - 64px);
+      min-height: 620px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 28px 0 26px;
+      overflow: hidden;
+    }
+    .journey-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .journey-header h2 {
+      font-size: clamp(1.5rem, 2.8vw, 2.2rem);
+      font-weight: 800;
+      margin: 0;
+      line-height: 1.15;
+    }
+    .journey-stage {
       display: grid;
       grid-template-columns: 1.05fr 0.95fr;
       gap: 36px;
-      align-items: start;
+      align-items: center;
+      flex: 1;
+      min-height: 0;
+      padding: 12px 0;
     }
-    .map-sticky {
-      position: sticky;
-      top: 88px;
+    .globe-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      max-height: 410px;
+    }
+    #globe-canvas {
+      width: 390px;
+      height: 390px;
+      max-width: 100%;
+      max-height: 100%;
+      cursor: grab;
+      touch-action: pan-y;
+    }
+    #globe-canvas:active { cursor: grabbing; }
+    .globe-hint {
+      position: absolute;
+      bottom: 4px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-muted);
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 22px;
-      box-shadow: var(--shadow);
-      backdrop-filter: blur(18px);
-      overflow: hidden;
-    }
-    .map-hud {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-      gap: 12px;
-    }
-    .map-hud-loc {
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: var(--text);
-    }
-    .map-hud-coords {
-      font-size: 0.78rem;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      color: var(--accent-2);
-      background: rgba(6, 182, 212, 0.12);
-      padding: 4px 10px;
+      padding: 3px 10px;
       border-radius: 999px;
-      white-space: nowrap;
-    }
-    .world-svg {
-      width: 100%;
-      height: auto;
-      display: block;
-      border-radius: 12px;
-      background: rgba(15, 23, 42, 0.35);
-      border: 1px solid var(--border);
-    }
-    [data-theme="light"] .world-svg {
-      background: #eef2ff;
-    }
-    .map-land {
-      fill: rgba(148, 163, 184, 0.18);
-      stroke: rgba(148, 163, 184, 0.32);
-      stroke-width: 1;
-    }
-    [data-theme="light"] .map-land {
-      fill: rgba(79, 70, 229, 0.12);
-      stroke: rgba(79, 70, 229, 0.28);
-    }
-    .route-bg {
-      fill: none;
-      stroke: rgba(148, 163, 184, 0.25);
-      stroke-width: 2;
-      stroke-dasharray: 5 5;
-    }
-    .route-active {
-      fill: none;
-      stroke: url(#routeGrad);
-      stroke-width: 3;
-      stroke-linecap: round;
-      transition: stroke-dashoffset 0.75s cubic-bezier(.2,.8,.2,1);
-    }
-    .city-pin { cursor: pointer; }
-    .city-dot {
-      fill: var(--text-muted);
-      transition: fill 0.3s, r 0.3s;
-    }
-    .city-pin.visited .city-dot { fill: var(--accent); }
-    .city-pin.active .city-dot { fill: var(--accent-2); }
-    .city-ring {
-      fill: none;
-      stroke: var(--accent-2);
-      stroke-width: 2;
-      opacity: 0;
-      transform-box: fill-box;
-      transform-origin: center;
-    }
-    .city-pin.active .city-ring {
-      opacity: 1;
-      animation: pinPulse 1.8s ease-out infinite;
-    }
-    @keyframes pinPulse {
-      0% { transform: scale(1); opacity: 0.9; }
-      100% { transform: scale(2.8); opacity: 0; }
-    }
-    .city-label {
-      font-size: 11px;
-      font-weight: 700;
-      fill: var(--text-secondary);
-      transition: fill 0.3s;
+      backdrop-filter: blur(8px);
       pointer-events: none;
     }
-    .city-pin.active .city-label { fill: var(--text); }
 
-    .map-caption {
-      margin-top: 14px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: rgba(148, 163, 184, 0.06);
+    /* Active Apple-style Milestone Spotlight Card */
+    .spotlight-milestone {
+      background: var(--bg-card);
       border: 1px solid var(--border);
-      font-size: 0.86rem;
-      color: var(--text-secondary);
+      border-radius: 24px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(20px);
+      transition: transform 0.35s cubic-bezier(.2,.8,.2,1), opacity 0.25s ease;
+    }
+    .ms-meta {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
     }
-    .map-caption strong { color: var(--text); }
+    .ms-badge {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      background: rgba(79, 70, 229, 0.1);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .ms-coords {
+      font-size: 0.76rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--text-muted);
+    }
+    .ms-title {
+      font-size: clamp(1.3rem, 2.2vw, 1.75rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    .ms-loc {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--accent-2);
+      margin-bottom: 12px;
+    }
+    .ms-desc {
+      font-size: 0.98rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+    .ms-counter {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
 
-    /* Scroll-driven Vertical Track */
-    .scroll-timeline {
+    /* Horizontal Timeline Rail */
+    .h-timeline-wrap {
       position: relative;
-      padding-left: 30px;
-      display: grid;
-      gap: 16px;
+      padding: 16px 0 6px;
     }
-    .scroll-track-bg {
+    .h-track-bg {
       position: absolute;
-      left: 9px; top: 12px; bottom: 12px;
-      width: 3px;
+      left: 24px; right: 24px; top: 28px;
+      height: 3px;
       background: var(--border);
       border-radius: 3px;
     }
-    .scroll-track-fill {
+    .h-track-fill {
       position: absolute;
-      left: 9px; top: 12px;
-      width: 3px;
-      height: 0%;
-      max-height: calc(100% - 24px);
-      background: linear-gradient(180deg, var(--accent), var(--accent-2));
+      left: 24px; top: 28px;
+      height: 3px;
+      width: 0%;
+      max-width: calc(100% - 48px);
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
       border-radius: 3px;
-      transition: height 0.25s ease-out;
+      transition: width 0.25s ease-out;
     }
-    .step-card {
+    .h-nodes {
+      display: grid;
+      grid-template-columns: repeat(9, 1fr);
+      gap: 6px;
       position: relative;
-      padding: 16px 18px;
-      border-radius: 14px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
+      z-index: 2;
+    }
+    .h-node-btn {
+      background: none;
+      border: none;
       cursor: pointer;
-      transition: all 0.3s cubic-bezier(.2,.8,.2,1);
-      opacity: 0.62;
-    }
-    .step-card:hover { opacity: 0.95; border-color: var(--border-strong); }
-    .step-card.active {
-      opacity: 1;
-      border-color: var(--accent-2);
-      background: var(--bg-card-hover);
-      box-shadow: 0 10px 30px var(--accent-glow);
-      transform: translateX(6px);
-    }
-    .step-node {
-      position: absolute;
-      left: -28px; top: 20px;
-      width: 15px; height: 15px;
-      border-radius: 50%;
-      background: var(--bg);
-      border: 3px solid var(--text-muted);
-      transition: all 0.3s;
-    }
-    .step-card.passed .step-node { border-color: var(--accent); background: var(--accent); }
-    .step-card.active .step-node {
-      border-color: var(--accent-2);
-      background: var(--accent-2);
-      box-shadow: 0 0 14px var(--accent-2);
-      transform: scale(1.2);
-    }
-    .step-top {
       display: flex;
-      justify-content: space-between;
+      flex-direction: column;
       align-items: center;
       gap: 8px;
-      margin-bottom: 4px;
-    }
-    .step-year {
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: var(--accent-2);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-    .step-loc {
-      font-size: 0.76rem;
-      font-weight: 600;
+      padding: 4px 2px;
+      font-family: inherit;
       color: var(--text-muted);
-      background: rgba(148, 163, 184, 0.1);
-      padding: 2px 8px;
-      border-radius: 999px;
+      transition: color 0.25s, transform 0.25s;
     }
-    .step-title { font-size: 0.98rem; font-weight: 700; color: var(--text); margin-bottom: 3px; }
-    .step-desc { font-size: 0.85rem; color: var(--text-secondary); }
+    .h-dot {
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      background: var(--bg-elevated);
+      border: 3px solid var(--text-muted);
+      transition: all 0.28s cubic-bezier(.2,.8,.2,1);
+    }
+    .h-node-btn.passed .h-dot {
+      border-color: var(--accent);
+      background: var(--accent);
+    }
+    .h-node-btn.active .h-dot {
+      border-color: var(--accent-2);
+      background: var(--accent-2);
+      transform: scale(1.38);
+      box-shadow: 0 0 0 6px rgba(6, 182, 212, 0.2);
+    }
+    .h-node-btn.active { color: var(--text); }
+    .h-node-year { font-size: 0.76rem; font-weight: 800; white-space: nowrap; }
+    .h-node-city { font-size: 0.68rem; font-weight: 600; opacity: 0.78; white-space: nowrap; }
 
     /* Responsive */
     @media (max-width: 960px) {
-      .hero-grid, .pipeline-stage-panel, .global-grid, .journey-layout { grid-template-columns: 1fr; }
-      .map-sticky { position: relative; top: 0; }
+      .hero-grid, .pipeline-stage-panel, .global-grid, .journey-stage { grid-template-columns: 1fr; }
+      .journey-runway { height: auto; }
+      .journey-sticky { position: relative; top: 0; height: auto; min-height: 0; padding: 48px 0; }
+      #globe-canvas { width: 280px; height: 280px; }
+      .h-nodes { overflow-x: auto; grid-template-columns: repeat(9, minmax(72px, 1fr)); padding-bottom: 8px; }
       .kpi-grid { grid-template-columns: repeat(2, 1fr); }
       .pipeline-tabs { grid-template-columns: repeat(2, 1fr); }
       .cases-grid { grid-template-columns: 1fr; }
@@ -1105,152 +1104,46 @@
     </div>
   </header>
 
-  <!-- INTERACTIVE GLOBAL JOURNEY MAP & SCROLL TIMELINE -->
-  <section id="journey-map" style="padding-top: 36px;">
-    <div class="container">
-      <div class="reveal">
-        <div class="section-label">Interactive Journey</div>
-        <h2 class="section-title">From Vietnam to Seoul, Paris &amp; Dublin</h2>
-        <p class="section-subtitle">
-          Scroll down (or click any milestone) to follow my international education and career path across 4 countries.
-        </p>
-      </div>
+  <!-- APPLE-STYLE PINNED 3D GLOBE & HORIZONTAL SCROLL TIMELINE -->
+  <section id="journey-map" class="journey-runway">
+    <div class="journey-sticky">
+      <div class="container" style="display: flex; flex-direction: column; height: 100%; justify-content: space-between;">
+        <div class="journey-header">
+          <div>
+            <div class="section-label" style="margin-bottom: 6px;">Interactive Global Journey</div>
+            <h2>Vietnam → Seoul → Paris → Dublin</h2>
+          </div>
+          <span style="font-size: 0.84rem; color: var(--text-muted); font-weight: 600;">Scroll down to advance timeline horizontally ↓</span>
+        </div>
 
-      <div class="journey-layout">
-        <!-- Sticky Animated Map -->
-        <div class="map-sticky">
-          <div class="map-hud">
-            <div>
-              <div style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); font-weight: 700;">Current Pin</div>
-              <div class="map-hud-loc" id="map-loc-name">Vietnam (2017)</div>
-            </div>
-            <span class="map-hud-coords" id="map-coords">21.0°N, 105.8°E</span>
+        <div class="journey-stage">
+          <!-- Interactive 3D Spinning World Globe -->
+          <div class="globe-wrap">
+            <canvas id="globe-canvas" width="780" height="780" aria-label="Interactive 3D spinning world globe"></canvas>
+            <span class="globe-hint">Drag to spin globe • Scroll to travel</span>
           </div>
 
-          <svg class="world-svg" viewBox="0 0 640 340" aria-label="Interactive career journey map from Vietnam to Seoul, Paris, and Dublin">
-            <defs>
-              <linearGradient id="routeGrad" x1="100%" y1="100%" x2="0%" y2="0%">
-                <stop offset="0%" stop-color="#6366f1" />
-                <stop offset="100%" stop-color="#06b6d4" />
-              </linearGradient>
-            </defs>
-
-            <!-- Stylized Eurasia / Europe-to-Asia Landmasses -->
-            <path class="map-land" d="M68,95 L92,82 L128,86 L158,76 L186,92 L212,86 L256,74 L322,68 L398,74 L476,88 L544,104 L574,132 L560,164 L526,184 L518,214 L490,238 L468,262 L448,248 L434,218 L402,208 L368,216 L336,196 L296,192 L254,186 L216,174 L176,162 L144,158 L112,150 L84,136 Z" />
-            <!-- Ireland & UK -->
-            <path class="map-land" d="M68,108 L78,104 L82,118 L70,122 Z" />
-            <path class="map-land" d="M86,98 L100,96 L104,124 L88,126 Z" />
-            <!-- Korean Peninsula & Japan -->
-            <path class="map-land" d="M532,146 L544,148 L548,170 L536,174 Z" />
-            <path class="map-land" d="M566,144 L580,152 L572,182 L558,176 Z" />
-
-            <!-- Dashed Full Route Background: Vietnam -> Seoul -> Paris -> Dublin -->
-            <path class="route-bg" d="M476,242 Q522,206 540,162 Q340,62 118,136 Q94,126 75,113" />
-
-            <!-- Animated Active Route Segments -->
-            <path id="seg-vn-kr" class="route-active" d="M476,242 Q522,206 540,162" />
-            <path id="seg-kr-fr" class="route-active" d="M540,162 Q340,62 118,136" />
-            <path id="seg-fr-ie" class="route-active" d="M118,136 Q94,126 75,113" />
-
-            <!-- City Pins -->
-            <g class="city-pin active" id="pin-vn" data-jump="0">
-              <circle class="city-ring" cx="476" cy="242" r="7" />
-              <circle class="city-dot" cx="476" cy="242" r="6" />
-              <text class="city-label" x="488" y="246">Vietnam</text>
-            </g>
-
-            <g class="city-pin" id="pin-kr" data-jump="1">
-              <circle class="city-ring" cx="540" cy="162" r="7" />
-              <circle class="city-dot" cx="540" cy="162" r="6" />
-              <text class="city-label" x="552" y="166">Seoul</text>
-            </g>
-
-            <g class="city-pin" id="pin-fr" data-jump="6">
-              <circle class="city-ring" cx="118" cy="136" r="7" />
-              <circle class="city-dot" cx="118" cy="136" r="6" />
-              <text class="city-label" x="128" y="146">Paris</text>
-            </g>
-
-            <g class="city-pin" id="pin-ie" data-jump="7">
-              <circle class="city-ring" cx="75" cy="113" r="7" />
-              <circle class="city-dot" cx="75" cy="113" r="6" />
-              <text class="city-label" x="34" y="103">Dublin</text>
-            </g>
-          </svg>
-
-          <div class="map-caption">
-            <span id="map-step-text"><strong>Step 1 / 9:</strong> Starting the journey in Vietnam</span>
-            <span id="map-progress-pct" style="color: var(--accent-2); font-weight: 800;">11%</span>
+          <!-- Active Milestone Spotlight -->
+          <div class="spotlight-milestone" id="ms-card">
+            <div class="ms-meta">
+              <span class="ms-badge" id="ms-year">2017</span>
+              <span class="ms-coords" id="ms-coords">21.0°N, 105.8°E</span>
+            </div>
+            <h3 class="ms-title" id="ms-title">Home Roots &amp; Global Ambition</h3>
+            <div class="ms-loc" id="ms-loc">📍 Vietnam</div>
+            <p class="ms-desc" id="ms-desc">Prepared to study abroad in South Korea, building the foundation for an international career.</p>
+            <div class="ms-counter">
+              <span id="ms-step-count">Milestone 1 of 9</span>
+              <span style="color: var(--accent-2);" id="ms-pct">11% Complete</span>
+            </div>
           </div>
         </div>
 
-        <!-- Scrollable 9-Step Timeline -->
-        <div class="scroll-timeline" id="scroll-timeline">
-          <div class="scroll-track-bg"></div>
-          <div class="scroll-track-fill" id="scroll-track-fill"></div>
-
-          <div class="step-card active" data-step="0" data-city="vn" data-loc="Vietnam (2017)" data-coords="21.0°N, 105.8°E">
-            <span class="step-node"></span>
-            <div class="step-top"><span class="step-year">2017</span><span class="step-loc">Vietnam</span></div>
-            <div class="step-title">Home Roots &amp; Global Ambition</div>
-            <div class="step-desc">Prepared to study abroad in South Korea, building the foundation for an international career.</div>
-          </div>
-
-          <div class="step-card" data-step="1" data-city="kr" data-loc="Seoul, South Korea (2018)" data-coords="37.6°N, 127.0°E">
-            <span class="step-node"></span>
-            <div class="step-top"><span class="step-year">2018</span><span class="step-loc">Seoul, South Korea</span></div>
-            <div class="step-title">Korean Language School — Sejong</div>
-            <div class="step-desc">Relocated to Seoul for intensive Korean language training, reaching advanced proficiency (TOPIK 5 / C1).</div>
-          </div>
-
-          <div class="step-card" data-step="2" data-city="kr" data-loc="Seoul, South Korea (2020)" data-coords="37.6°N, 127.0°E">
-            <span class="step-node"></span>
-            <div class="step-top"><span class="step-year">2020</span><span class="step-loc">Seoul, South Korea</span></div>
-            <div class="step-title">Sejong University — Media Communication</div>
-            <div class="step-desc">Enrolled in B.A. Media Communication, focusing on cross-cultural communication and digital marketing campaigns.</div>
-          </div>
-
-          <div class="step-card" data-step="3" data-city="kr" data-loc="Seoul, South Korea (2023)" data-coords="37.6°N, 127.0°E">
-            <span class="step-node"></span>
-            <div class="step-top"><span class="step-year">2023</span><span class="step-loc">Seoul • Overlapping Uni</span></div>
-            <div class="step-title">Seventy One Global — Part-Time B2B Sales</div>
-            <div class="step-desc">Managed cross-border B2B sales of Korean surgical sutures to Vietnamese buyers alongside university studies.</div>
-          </div>
-
-          <div class="step-card" data-step="4" data-city="kr" data-loc="Seoul, South Korea (2024)" data-coords="37.6°N, 127.0°E">
-            <span class="step-node"></span>
-            <div class="step-top"><span class="step-year">Aug 2024</span><span class="step-loc">Seoul, South Korea</span></div>
-            <div class="step-title">Graduation — Sejong University</div>
-            <div class="step-desc">Graduated with a Bachelor of Media Communication after 6 years of living and studying in South Korea.</div>
-          </div>
-
-          <div class="step-card" data-step="5" data-city="kr" data-loc="South Korea • Global Markets (2024–2025)" data-coords="37.6°N, 127.0°E">
-            <span class="step-node"></span>
-            <div class="step-top"><span class="step-year">Nov 2024 – Jul 2025</span><span class="step-loc">South Korea (US/EU/VN)</span></div>
-            <div class="step-title">iMedicom — Overseas Account Specialist</div>
-            <div class="step-desc">Managed 55+ global B2B accounts, cut overdue AR by 82%, and helped the team reach 107.5% of Q1 target ($1.24M).</div>
-          </div>
-
-          <div class="step-card" data-step="6" data-city="fr" data-loc="Paris, France (2026)" data-coords="48.9°N, 2.3°E">
-            <span class="step-node"></span>
-            <div class="step-top"><span class="step-year">2026 (3 Months)</span><span class="step-loc">Paris, France</span></div>
-            <div class="step-title">Alliance Française — French Studies</div>
-            <div class="step-desc">Completed 3 months of immersive French language studies in Paris, adding A2 French to my multilingual toolkit.</div>
-          </div>
-
-          <div class="step-card" data-step="7" data-city="ie" data-loc="Dublin, Ireland (June 2026)" data-coords="53.3°N, 6.3°W">
-            <span class="step-node"></span>
-            <div class="step-top"><span class="step-year">Jun 2026</span><span class="step-loc">Dublin, Ireland</span></div>
-            <div class="step-title">Business English Intensive Studies</div>
-            <div class="step-desc">Relocated to Dublin and completed intensive Business English studies to prepare for international tech roles.</div>
-          </div>
-
-          <div class="step-card" data-step="8" data-city="ie" data-loc="Dublin, Ireland (Jul 2026 – Present)" data-coords="53.3°N, 6.3°W">
-            <span class="step-node"></span>
-            <div class="step-top"><span class="step-year">Jul 2026 – Present</span><span class="step-loc">Dublin, Ireland</span></div>
-            <div class="step-title">Volunteering — Vision Ireland</div>
-            <div class="step-desc">Actively volunteering in Dublin for 6+ months while awaiting Stamp 4 authorization and advancing AI workflows.</div>
-          </div>
+        <!-- Horizontal Timeline Rail -->
+        <div class="h-timeline-wrap">
+          <div class="h-track-bg"></div>
+          <div class="h-track-fill" id="h-track-fill"></div>
+          <div class="h-nodes" id="h-nodes"></div>
         </div>
       </div>
     </div>
@@ -1784,80 +1677,218 @@
     }
     document.getElementById('copy-email-hero').addEventListener('click', copyEmail);
     document.getElementById('copy-email-footer').addEventListener('click', copyEmail);
-    // 10. Scroll-Driven Global Journey Map & Timeline
-    const stepCards = Array.from(document.querySelectorAll('.step-card'));
-    const trackFill = document.getElementById('scroll-track-fill');
-    const mapLocName = document.getElementById('map-loc-name');
-    const mapCoords = document.getElementById('map-coords');
-    const mapStepText = document.getElementById('map-step-text');
-    const mapProgressPct = document.getElementById('map-progress-pct');
+    // 10. Apple-Style Pinned 3D Spinning World Globe + Horizontal Scroll Timeline
+    const milestones = [
+      { year: '2017', shortYear: '2017', city: 'Vietnam', loc: 'Vietnam', coords: '21.0°N, 105.8°E', lon: 105.8, lat: 21.0, title: 'Home Roots & Global Ambition', desc: 'Prepared to study abroad in South Korea, building the foundation for an international career.' },
+      { year: '2018', shortYear: '2018', city: 'Seoul', loc: 'Seoul, South Korea', coords: '37.6°N, 127.0°E', lon: 127.0, lat: 37.6, title: 'Korean Language School — Sejong', desc: 'Relocated to Seoul for intensive Korean language training, reaching advanced proficiency (TOPIK 5 / C1).' },
+      { year: '2020', shortYear: '2020', city: 'Seoul', loc: 'Seoul, South Korea', coords: '37.6°N, 127.0°E', lon: 127.0, lat: 37.6, title: 'Sejong University — Media Communication', desc: 'Enrolled in B.A. Media Communication, focusing on cross-cultural communication and digital marketing campaigns.' },
+      { year: '2023', shortYear: '2023', city: 'Seoul', loc: 'Seoul, South Korea (Overlapping Uni)', coords: '37.6°N, 127.0°E', lon: 127.0, lat: 37.6, title: 'Seventy One Global — Part-Time B2B Sales', desc: 'Managed cross-border B2B sales of Korean surgical sutures to Vietnamese buyers alongside university studies.' },
+      { year: 'Aug 2024', shortYear: '2024', city: 'Seoul', loc: 'Seoul, South Korea', coords: '37.6°N, 127.0°E', lon: 127.0, lat: 37.6, title: 'Graduation — Sejong University', desc: 'Graduated with a Bachelor of Media Communication after 6 years of living and studying in South Korea.' },
+      { year: 'Nov 2024 – Jul 2025', shortYear: '2024–25', city: 'Seoul', loc: 'South Korea • Global Markets (US/EU/VN)', coords: '37.6°N, 127.0°E', lon: 127.0, lat: 37.6, title: 'iMedicom — Overseas Account Specialist', desc: 'Managed 55+ global B2B accounts across the US, Europe, and Vietnam, contributing to 107.5% of Q1 team target ($1.24M).' },
+      { year: '2026 (3 Months)', shortYear: '2026', city: 'Paris', loc: 'Paris, France', coords: '48.9°N, 2.3°E', lon: 2.35, lat: 48.86, title: 'Alliance Française — French Studies', desc: 'Completed 3 months of immersive French language studies in Paris, adding A2 French to my multilingual toolkit.' },
+      { year: 'Jun 2026', shortYear: 'Jun 26', city: 'Dublin', loc: 'Dublin, Ireland', coords: '53.3°N, 6.3°W', lon: -6.26, lat: 53.35, title: 'Business English Intensive Studies', desc: 'Relocated to Dublin and completed intensive Business English studies to prepare for international tech roles.' },
+      { year: 'Jul 2026 – Present', shortYear: 'Jul 26', city: 'Dublin', loc: 'Dublin, Ireland', coords: '53.3°N, 6.3°W', lon: -6.26, lat: 53.35, title: 'Volunteering — Vision Ireland', desc: 'Actively volunteering in Dublin for 6+ months while awaiting Stamp 4 authorization and advancing AI workflows.' }
+    ];
 
-    const segs = {
-      vnKr: document.getElementById('seg-vn-kr'),
-      krFr: document.getElementById('seg-kr-fr'),
-      frIe: document.getElementById('seg-fr-ie')
-    };
-    Object.values(segs).forEach(path => {
-      const len = path.getTotalLength();
-      path.style.strokeDasharray = len;
-      path.style.strokeDashoffset = len;
-      path.dataset.len = len;
-    });
+    const hNodesEl = document.getElementById('h-nodes');
+    const hTrackFill = document.getElementById('h-track-fill');
+    const msYear = document.getElementById('ms-year');
+    const msCoords = document.getElementById('ms-coords');
+    const msTitle = document.getElementById('ms-title');
+    const msLoc = document.getElementById('ms-loc');
+    const msDesc = document.getElementById('ms-desc');
+    const msStepCount = document.getElementById('ms-step-count');
+    const msPct = document.getElementById('ms-pct');
+    const runway = document.getElementById('journey-map');
 
-    function setActiveStep(idx) {
-      stepCards.forEach((card, i) => {
-        card.classList.toggle('active', i === idx);
-        card.classList.toggle('passed', i < idx);
-      });
-
-      const active = stepCards[idx];
-      const city = active.dataset.city;
-      const pct = Math.round(((idx + 1) / stepCards.length) * 100);
-      trackFill.style.height = ((idx / (stepCards.length - 1)) * 100) + '%';
-
-      mapLocName.textContent = active.dataset.loc;
-      mapCoords.textContent = active.dataset.coords;
-      mapStepText.innerHTML = `<strong>Step ${idx + 1} / ${stepCards.length}:</strong> ${active.querySelector('.step-title').textContent}`;
-      mapProgressPct.textContent = pct + '%';
-
-      const cityOrder = ['vn', 'kr', 'fr', 'ie'];
-      const currentCityIdx = cityOrder.indexOf(city);
-      cityOrder.forEach((c, i) => {
-        const pin = document.getElementById('pin-' + c);
-        pin.classList.toggle('active', i === currentCityIdx);
-        pin.classList.toggle('visited', i < currentCityIdx);
-      });
-
-      segs.vnKr.style.strokeDashoffset = currentCityIdx >= 1 ? 0 : segs.vnKr.dataset.len;
-      segs.krFr.style.strokeDashoffset = currentCityIdx >= 2 ? 0 : segs.krFr.dataset.len;
-      segs.frIe.style.strokeDashoffset = currentCityIdx >= 3 ? 0 : segs.frIe.dataset.len;
-    }
-
-    // Advance automatically on scroll
-    const stepObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          setActiveStep(parseInt(entry.target.dataset.step, 10));
+    milestones.forEach((m, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'h-node-btn' + (i === 0 ? ' active' : '');
+      btn.innerHTML = `<span class="h-dot"></span><span class="h-node-year">${m.shortYear}</span><span class="h-node-city">${m.city}</span>`;
+      btn.addEventListener('click', () => {
+        setActiveMilestone(i, true);
+        if (window.innerWidth > 960) {
+          const maxRunway = runway.offsetHeight - window.innerHeight;
+          const targetY = runway.offsetTop + (i / (milestones.length - 1)) * maxRunway;
+          window.scrollTo({ top: targetY, behavior: 'smooth' });
         }
       });
-    }, { rootMargin: '-38% 0px -45% 0px', threshold: 0.1 });
-
-    stepCards.forEach(card => {
-      stepObserver.observe(card);
-      card.addEventListener('click', () => {
-        setActiveStep(parseInt(card.dataset.step, 10));
-      });
+      hNodesEl.appendChild(btn);
     });
+    const hButtons = Array.from(hNodesEl.querySelectorAll('.h-node-btn'));
 
-    document.querySelectorAll('.city-pin').forEach(pin => {
-      pin.addEventListener('click', () => {
-        const targetIdx = parseInt(pin.dataset.jump, 10);
-        setActiveStep(targetIdx);
-        stepCards[targetIdx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+    // 3D Globe State (D3 Orthographic + Real World Countries)
+    const canvas = document.getElementById('globe-canvas');
+    const ctx = canvas.getContext('2d');
+    const W = canvas.width, H = canvas.height;
+    const projection = d3.geoOrthographic().scale(340).translate([W / 2, H / 2]).clipAngle(90);
+    const geoPath = d3.geoPath(projection, ctx);
+    const graticule = d3.geoGraticule10();
+
+    let worldLand = null;
+    let currentRot = [-105.8, -21.0, 0];
+    let targetRot = [-105.8, -21.0, 0];
+    let activeIdx = 0;
+    let isDragging = false, lastX = 0, lastY = 0;
+    let pulsePhase = 0;
+
+    const cities = [
+      { name: 'Vietnam', lon: 105.8, lat: 21.0, minIdx: 0 },
+      { name: 'Seoul', lon: 127.0, lat: 37.6, minIdx: 1 },
+      { name: 'Paris', lon: 2.35, lat: 48.86, minIdx: 6 },
+      { name: 'Dublin', lon: -6.26, lat: 53.35, minIdx: 7 }
+    ];
+    const arcs = [
+      { from: [105.8, 21.0], to: [127.0, 37.6], minIdx: 1 },
+      { from: [127.0, 37.6], to: [2.35, 48.86], minIdx: 6 },
+      { from: [2.35, 48.86], to: [-6.26, 53.35], minIdx: 7 }
+    ];
+
+    function setActiveMilestone(idx, force = false) {
+      if (idx === activeIdx && !force) return;
+      activeIdx = idx;
+      const m = milestones[idx];
+      msYear.textContent = m.year;
+      msCoords.textContent = m.coords;
+      msTitle.textContent = m.title;
+      msLoc.textContent = '📍 ' + m.loc;
+      msDesc.textContent = m.desc;
+      msStepCount.textContent = `Milestone ${idx + 1} of ${milestones.length}`;
+      msPct.textContent = `${Math.round(((idx + 1) / milestones.length) * 100)}% Complete`;
+
+      hButtons.forEach((b, i) => {
+        b.classList.toggle('active', i === idx);
+        b.classList.toggle('passed', i < idx);
       });
-    });
+      hTrackFill.style.width = ((idx / (milestones.length - 1)) * 100) + '%';
+      targetRot = [-m.lon, -m.lat, 0];
+    }
 
-    setActiveStep(0);
+    // Scroll-driven horizontal advancement while pinned
+    window.addEventListener('scroll', () => {
+      if (window.innerWidth <= 960) return;
+      const rect = runway.getBoundingClientRect();
+      const maxTravel = runway.offsetHeight - window.innerHeight;
+      if (maxTravel <= 0) return;
+      const progress = Math.min(1, Math.max(0, -rect.top / maxTravel));
+      const idx = Math.min(milestones.length - 1, Math.floor(progress * milestones.length));
+      setActiveMilestone(idx);
+    }, { passive: true });
+
+    // Drag to spin globe manually
+    canvas.addEventListener('pointerdown', (e) => { isDragging = true; lastX = e.clientX; lastY = e.clientY; });
+    window.addEventListener('pointermove', (e) => {
+      if (!isDragging) return;
+      const dx = e.clientX - lastX, dy = e.clientY - lastY;
+      lastX = e.clientX; lastY = e.clientY;
+      currentRot[0] += dx * 0.45;
+      currentRot[1] = Math.max(-75, Math.min(75, currentRot[1] - dy * 0.45));
+      targetRot = [...currentRot];
+    });
+    window.addEventListener('pointerup', () => { isDragging = false; });
+
+    function drawGlobe() {
+      pulsePhase += 0.04;
+      if (!isDragging) {
+        currentRot[0] += (targetRot[0] - currentRot[0]) * 0.08;
+        currentRot[1] += (targetRot[1] - currentRot[1]) * 0.08;
+      }
+      projection.rotate(currentRot);
+      ctx.clearRect(0, 0, W, H);
+
+      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+
+      // Ocean Sphere with Apple-like subtle 3D shading
+      const grad = ctx.createRadialGradient(W * 0.36, H * 0.32, 40, W / 2, H / 2, 345);
+      if (isLight) {
+        grad.addColorStop(0, '#ffffff');
+        grad.addColorStop(0.55, '#e0e7ff');
+        grad.addColorStop(1, '#c7d2fe');
+      } else {
+        grad.addColorStop(0, '#1e293b');
+        grad.addColorStop(0.6, '#0f172a');
+        grad.addColorStop(1, '#020617');
+      }
+      ctx.beginPath();
+      geoPath({ type: 'Sphere' });
+      ctx.fillStyle = grad;
+      ctx.fill();
+      ctx.strokeStyle = isLight ? 'rgba(79, 70, 229, 0.25)' : 'rgba(148, 163, 184, 0.25)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Subtle Graticule
+      ctx.beginPath();
+      geoPath(graticule);
+      ctx.strokeStyle = isLight ? 'rgba(79, 70, 229, 0.08)' : 'rgba(148, 163, 184, 0.08)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      // Real World Continents
+      if (worldLand) {
+        ctx.beginPath();
+        geoPath(worldLand);
+        ctx.fillStyle = isLight ? '#94a3b8' : '#334155';
+        ctx.fill();
+        ctx.strokeStyle = isLight ? '#cbd5e1' : '#475569';
+        ctx.lineWidth = 0.8;
+        ctx.stroke();
+      }
+
+      // Great-Circle Flight Arcs
+      arcs.forEach(a => {
+        if (activeIdx < a.minIdx) return;
+        ctx.beginPath();
+        geoPath({ type: 'LineString', coordinates: [a.from, a.to] });
+        ctx.strokeStyle = isLight ? '#4f46e5' : '#22d3ee';
+        ctx.lineWidth = 3.5;
+        ctx.stroke();
+      });
+
+      // City Pins + Active Radar Pulse
+      const activeCityName = milestones[activeIdx].city;
+      cities.forEach(c => {
+        const dist = d3.geoDistance([c.lon, c.lat], [-currentRot[0], -currentRot[1]]);
+        if (dist > Math.PI / 2) return; // behind globe
+        const pt = projection([c.lon, c.lat]);
+        if (!pt) return;
+        const isCurrent = c.name === activeCityName;
+        const isVisited = activeIdx >= c.minIdx;
+
+        if (isCurrent) {
+          const r = 10 + (Math.sin(pulsePhase) * 0.5 + 0.5) * 18;
+          ctx.beginPath();
+          ctx.arc(pt[0], pt[1], r, 0, Math.PI * 2);
+          ctx.strokeStyle = isLight ? 'rgba(79, 70, 229, 0.45)' : 'rgba(34, 211, 238, 0.55)';
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+        }
+
+        ctx.beginPath();
+        ctx.arc(pt[0], pt[1], isCurrent ? 8 : 5.5, 0, Math.PI * 2);
+        ctx.fillStyle = isCurrent ? (isLight ? '#4f46e5' : '#22d3ee') : (isVisited ? '#6366f1' : '#64748b');
+        ctx.fill();
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.font = (isCurrent ? '800 22px' : '600 18px') + ' Inter, sans-serif';
+        ctx.fillStyle = isLight ? '#0f172a' : '#f8fafc';
+        ctx.fillText(c.name, pt[0] + 14, pt[1] + 7);
+      });
+
+      requestAnimationFrame(drawGlobe);
+    }
+
+    fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json')
+      .then(r => r.json())
+      .then(world => {
+        worldLand = topojson.feature(world, world.objects.countries);
+      })
+      .catch(() => {});
+
+    setActiveMilestone(0, true);
+    drawGlobe();
   </script>
 </body>
 </html>
